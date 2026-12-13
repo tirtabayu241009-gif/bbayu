@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seandainya Namaku Ada dalam Doamu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #071a35;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #e8edf5;
+}
+
+/* HALAMAN PEMBUKA */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, #102d53, #081b38);
+    overflow: hidden;
+    transition: opacity 1.5s ease, visibility 1.5s;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro-moon {
+    position: absolute;
+    top: 13%;
+    right: 17%;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #f4edcf;
+    box-shadow: 0 0 35px #f4edcf66;
+}
+
+.intro-moon::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 27px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #102d53;
+}
+
+/* BURUNG */
+.bird-button {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 190px;
+    height: 150px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    animation: birdFloat 3s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 8px 12px #0005);
+}
+
+.bird-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.bird-body { fill: #e7edf5; }
+
+.bird-wing {
+    fill: #c5d6e8;
+    transform-box: fill-box;
+    transform-origin: 50% 85%;
+    animation: wingFlap 1.1s ease-in-out infinite alternate;
+}
+
+.bird-wing-inner { fill: #f4e7cf; }
+.bird-tail { fill: #d3dfeb; }
+.bird-eye { fill: #102d53; }
+.bird-beak { fill: #d9b77d; }
+
+@keyframes birdFloat {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -12px; }
+}
+
+@keyframes wingFlap {
+    from { transform: rotate(-9deg); }
+    to { transform: rotate(12deg); }
+}
+
+.bird-button.fly {
+    animation: flyAway 1.5s ease-in forwards;
+}
+
+.bird-button.fly .bird-wing {
+    animation-duration: .2s;
+}
+
+@keyframes flyAway {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(180px, -500px) scale(.3);
+        opacity: 0;
+    }
+}
+
+.instruction {
+    position: absolute;
+    top: 69%;
+    color: #aebfd4;
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: .4; }
+    50% { opacity: 1; }
+}
+
+/* HALAMAN PUISI */
+.main-page {
+    display: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    min-height: 100vh;
+}
+
+.main-page.show {
+    display: block;
+    animation: appear 1.8s forwards;
+}
+
+@keyframes appear {
+    to { opacity: 1; }
+}
+
+.paper {
+    min-height: 100vh;
+    max-width: 900px;
+    margin: auto;
+    padding: 45px 35px 30px;
+    background: linear-gradient(145deg, #102d53, #0b2345, #081b38);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.sky {
+    height: 115px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.moon {
+    position: absolute;
+    top: 0;
+    right: 5px;
+    width: 85px;
+    height: 85px;
+    background: #f4edcf;
+    border-radius: 50%;
+    box-shadow: 0 0 25px #f4edcf44;
+}
+
+.moon::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 25px;
+    width: 85px;
+    height: 85px;
+    background: #102d53;
+    border-radius: 50%;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 36px;
+    text-align: center;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    text-transform: none;
+    color: #f0e8d2;
+    margin-bottom: 15px;
+}
+
+.author {
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+    color: #d8c9a8;
+    margin-bottom: 40px;
+    font-size: 30px;
+}
+
+.poem {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.9;
+    text-align: justify;
+    color: #e0e8f2;
+}
+
+.poem p {
+    margin-bottom: 25px;
+}
+
+.footer {
+    text-align: right;
+    margin-top: auto;
+    padding-top: 45px;
+    color: #f4d76b;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .paper {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .poem {
+        font-size: 19px;
+        line-height: 1.9;
+    }
+
+    .intro-moon {
+        width: 75px;
+        height: 75px;
+    }
+
+    .intro-moon::after {
+        width: 75px;
+        height: 75px;
+    }
+
+    .bird-button {
+        width: 165px;
+        height: 130px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN PEMBUKA -->
+<div class="intro" id="intro">
+    <div class="intro-moon"></div>
+
+    <button class="bird-button" id="birdButton"
+        aria-label="Sentuh burung untuk membuka puisi">
+        <svg class="bird-svg" viewBox="0 0 200 150"
+             xmlns="http://www.w3.org/2000/svg">
+            <path class="bird-tail"
+                d="M72 85 Q42 73 24 54 Q39 88 64 98 L40 105 Q65 112 85 99 Z"/>
+            <path class="bird-body"
+                d="M61 87 Q75 57 112 62 Q135 67 151 87 Q136 112 102 115 Q76 113 61 87 Z"/>
+            <path class="bird-body"
+                d="M113 70 Q125 43 148 43 Q169 44 174 61 Q178 79 157 87 Q139 91 125 79 Z"/>
+            <path class="bird-wing"
+                d="M105 78 Q83 28 112 5 Q113 33 128 42 Q145 17 148 13 Q149 45 140 61 Q132 75 105 78 Z"/>
+            <path class="bird-wing-inner"
+                d="M111 69 Q108 39 113 18 Q121 47 132 53 Q124 68 111 69 Z"/>
+            <path class="bird-beak" d="M170 55 L194 64 L171 69 Z"/>
+            <circle class="bird-eye" cx="159" cy="56" r="2.7"/>
+            <path d="M67 91 Q49 76 34 67"
+                fill="none" stroke="#aebfd4"
+                stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <div class="instruction">SENTUH BURUNG UNTUK MEMBUKA CERITA</div>
+</div>
+
+<!-- HALAMAN PUISI -->
+<div class="main-page" id="mainPage">
+    <div class="paper">
+        <div class="sky">
+            <div class="moon"></div>
+        </div>
+
+        <h1>Seandainya Namaku Ada dalam Doamu</h1>
+        <div class="author">Karya: Bayu Tirta</div>
+
+        <div class="poem">
+            <p>
+            Dari kedua mataku, keindahanmu perlahan menjelma menjadi rangkaian kata yang mulai disusun oleh hati. Sebuah rangkaian aksara yang bahkan tak memiliki keberanian untuk menyebut namamu. Biarlah semuanya mengalir menjadi untaian bait tentang kerinduan yang tak pernah menemukan titik penghabisan. Sebab, bagiku, dirimu bukan sekadar rupa indah yang cukup dinikmati oleh pandangan. Kamu adalah untaian puisi yang tak cukup dipahami hanya dengan sekali membaca; perlu berkali-kali dihayati, direnungkan, kemudian disimpan jauh di ruang hati yang tak seorang pun mampu menjangkaunya. Dan setiap kali lisanku berusaha menggambarkan siapa dirimu, seluruh kata seakan kehilangan daya, sebab sorot matamu telah lebih dahulu mengungkapkan kejujuran yang tak mampu ditandingi oleh bahasa para penyair.
+            </p>
+
+            <p>
+            Nalar yang selama ini kupercaya pun seakan kehilangan kuasanya di hadapan senyuman sederhana darimu. Seolah-olah bumi sejenak melupakan putarannya, hanya karena senyummu yang merekah begitu indah di hadapanku.
+            </p>
+
+            <p>
+            Harus kah aku bertanya pada bulan yang berlabuh malam ini apakah namaku pernah singgah didalam doa mu, sebagaimana namamu menetap didalam doa ku, haruskah aku bertanya pada angin yang melewati jendela mu sudahkah kamu merindukan ku hari ini, sebagaimana aku merindukanmu di celah celah kesibukanku, haruskah aku bertanya pada hujan yang membasahi sore ini, apakah wajahku pernah muncul di sela sela lamunanmu, sebagaimana wajahmu selalu hadir diantara pikiran ku, tetapi bulan hanya diam dan angin terus berlalu hujan pun reda bersama dengan rintik tangis ku haruskah aku bertanya padamu
+            </p>
+
+            <p>
+            Seandainya suatu hari langkahku membawaku ke depan rumahmu, lalu kudapati dirimu tengah khusyuk memanjatkan doa, akankah kau menghentikan sejenak pintamu untuk membukakan pintu bagi kedatanganku? Ataukah aku hanya akan tetap menjadi seseorang yang berdiri di luar, sementara namamu telah lama menetap di dalam setiap doa yang kupanjatkan?
+            </p>
+        </div>
+
+        <div class="footer">Pekanbaru, 14 Desember 2026</div>
+    </div>
+</div>
+
+<script>
+const birdButton = document.getElementById("birdButton");
+const intro = document.getElementById("intro");
+const mainPage = document.getElementById("mainPage");
+
+birdButton.addEventListener("click", function() {
+    birdButton.classList.add("fly");
+
+    setTimeout(function() {
+        intro.classList.add("hide");
+        mainPage.classList.add("show");
+    }, 900);
+});
+</script>
+
+</body>
+</html>
